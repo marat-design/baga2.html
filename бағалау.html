@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Робот — Телефон & Компьютер Нұсқасы</title>
+<title>baga2 — Робот Бағалау</title>
 <style>
   * {
     box-sizing: border-box;
@@ -90,7 +90,6 @@
   .top-bar span strong {
     color: #3fb950;
   }
-
   .stage {
     display: flex;
     align-items: center;
@@ -136,7 +135,6 @@
     min-height: 18px;
     max-width: 185px;
   }
-
   .numbers-col-wrap {
     display: flex;
     flex-direction: column;
@@ -177,7 +175,6 @@
     transform: translateX(3px);
     box-shadow: 0 0 12px rgba(63, 185, 80, 0.35);
   }
-
   .feedback-side {
     flex: 1;
     min-width: 190px;
@@ -225,7 +222,6 @@
     color: #ff7b72;
     font-weight: bold;
   }
-
   .btn-row {
     display: flex;
     flex-wrap: wrap;
@@ -263,7 +259,6 @@
   .btn-danger:hover {
     background-color: #b62324;
   }
-
   #studentsList {
     margin-top: 20px;
     width: 100%;
@@ -312,8 +307,11 @@
     font-weight: bold;
     white-space: nowrap;
   }
-
-  /* Телефон экранына арналған бейімдеу */
+  .save-note {
+    font-size: 12px;
+    color: #8b949e;
+    margin-top: 8px;
+  }
   @media (max-width: 600px) {
     body {
       padding: 14px 10px;
@@ -372,7 +370,6 @@
 <div class="subtitle">1-бет: Атын жазып кіру → 2-бет: Робот қол көтереді, қасында күй шығады</div>
 
 <div class="card">
-  <!-- 1-БЕТ -->
   <section id="page1">
     <form id="loginForm">
       <label for="childName">> 1-бет. Баланың атын жазыңыз:</label>
@@ -383,7 +380,6 @@
     </form>
   </section>
 
-  <!-- 2-БЕТ -->
   <section id="page2" class="hidden">
     <div class="top-bar">
       <span>Оқушы: <strong id="activeStudentName"></strong></span>
@@ -409,45 +405,37 @@
               </linearGradient>
             </defs>
 
-            <!-- Антенналар -->
             <line x1="72" y1="42" x2="60" y2="18" stroke="#58a6ff" stroke-width="3" stroke-linecap="round" />
             <circle cx="60" cy="14" r="5.5" fill="#3fb950" />
             <line x1="98" y1="42" x2="110" y2="18" stroke="#58a6ff" stroke-width="3" stroke-linecap="round" />
             <circle cx="110" cy="14" r="5.5" fill="#58a6ff" />
 
-            <!-- Бас -->
             <rect x="54" y="42" width="62" height="46" rx="10" fill="url(#metalGrad)" stroke="#58a6ff" stroke-width="2.5" />
             <rect x="62" y="51" width="46" height="28" rx="6" fill="#090d16" stroke="#30363d" />
             <text id="svgEyes" x="85" y="70" text-anchor="middle" fill="#3fb950" font-size="14" font-weight="bold">[•_•]</text>
 
-            <!-- Мойын -->
             <rect x="76" y="88" width="18" height="10" rx="3" fill="#30363d" />
 
-            <!-- Екінші қол -->
             <g id="robotLeftArmGroup">
               <rect x="10" y="112" width="48" height="11" rx="5.5" fill="url(#armLeftGrad)" />
               <circle cx="58" cy="118" r="8.5" fill="#1f2937" stroke="#58a6ff" stroke-width="2.5" />
               <circle cx="9" cy="118" r="7" fill="#58a6ff" stroke="#e6edf3" stroke-width="1.5" />
             </g>
 
-            <!-- Кеуде -->
             <rect x="52" y="98" width="66" height="72" rx="11" fill="url(#metalGrad)" stroke="#388bfd" stroke-width="2.5" />
             <rect x="63" y="110" width="44" height="32" rx="6" fill="#0d1117" stroke="#21262d" />
             <text x="85" y="124" text-anchor="middle" fill="#79c0ff" font-size="10" font-weight="bold">BOT-X2</text>
             <text id="svgScoreText" x="85" y="137" text-anchor="middle" fill="#3fb950" font-size="12" font-weight="bold">-</text>
 
-            <!-- Кеуде индикаторлары -->
             <circle cx="68" cy="155" r="4" fill="#58a6ff" />
             <circle cx="85" cy="155" r="4" fill="#3fb950" />
             <circle cx="102" cy="155" r="4" fill="#d29922" />
 
-            <!-- Аяқтар -->
             <rect x="62" y="170" width="14" height="36" rx="5" fill="#21262d" stroke="#30363d" stroke-width="2" />
             <rect x="94" y="170" width="14" height="36" rx="5" fill="#21262d" stroke="#30363d" stroke-width="2" />
             <rect x="58" y="202" width="22" height="9" rx="4" fill="#30363d" />
             <rect x="90" y="202" width="22" height="9" rx="4" fill="#30363d" />
 
-            <!-- Негізгі қол (1-10 сандарға қарай көтеріледі) -->
             <g id="robotRightArmGroup">
               <rect x="112" y="112" width="76" height="12" rx="6" fill="url(#armRightGrad)" />
               <circle cx="112" cy="118" r="9" fill="#1f2937" stroke="#58a6ff" stroke-width="2.5" />
@@ -464,7 +452,6 @@
         </div>
       </div>
 
-      <!-- Бағаның қасында: Түсіндім / Сұрағым бар / Түсінбедім -->
       <div class="feedback-side">
         <div class="feedback-score-line" id="feedbackScoreLine">Баға: - / 10</div>
         <div class="state-list">
@@ -479,6 +466,7 @@
       <button type="button" id="saveBtn" class="btn">Бағаны сақтау</button>
       <button type="button" id="clearBtn" class="btn btn-danger">Барлығын өшіру</button>
     </div>
+    <div class="save-note" id="saveNote"></div>
   </section>
 </div>
 
@@ -506,33 +494,50 @@
   const pillNotUnderstood = document.getElementById('pillNotUnderstood');
   const saveBtn = document.getElementById('saveBtn');
   const clearBtn = document.getElementById('clearBtn');
+  const saveNote = document.getElementById('saveNote');
   const list = document.getElementById('list');
 
-  const STORAGE_KEY = 'studentsRatings';
-  const ACTIVE_KEY = 'activeStudentName';
+  const STORAGE_KEY = 'studentsRatings_baga2';
+  let memoryStudents = [];
+  let activeStudent = '';
   let currentScore = null;
   let currentStateLabel = '';
 
-  localStorage.removeItem(ACTIVE_KEY);
+  function canUseLocalStorage() {
+    try {
+      const testKey = '__test_storage__';
+      window.localStorage.setItem(testKey, '1');
+      window.localStorage.removeItem(testKey);
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  const storageAvailable = canUseLocalStorage();
 
   function getStudents() {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    return stored ? JSON.parse(stored) : [];
+    if (!storageAvailable) {
+      return memoryStudents;
+    }
+    try {
+      const stored = window.localStorage.getItem(STORAGE_KEY);
+      return stored ? JSON.parse(stored) : [];
+    } catch (err) {
+      return memoryStudents;
+    }
   }
 
   function saveStudents(students) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
-  }
-
-  function getActiveStudent() {
-    return localStorage.getItem(ACTIVE_KEY) || '';
-  }
-
-  function setActiveStudent(name) {
-    if (name) {
-      localStorage.setItem(ACTIVE_KEY, name);
+    memoryStudents = students;
+    if (storageAvailable) {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+      } catch (err) {
+        saveNote.textContent = 'Ескерту: браузер жадына жазу шектелген, тізім уақытша сақталды.';
+      }
     } else {
-      localStorage.removeItem(ACTIVE_KEY);
+      saveNote.textContent = 'Ескерту: бұл ортада localStorage өшірулі, тізім осы сессияда сақталады.';
     }
   }
 
@@ -607,11 +612,10 @@
   }
 
   function showPage() {
-    const student = getActiveStudent();
-    if (student) {
+    if (activeStudent) {
       page1.classList.add('hidden');
       page2.classList.remove('hidden');
-      activeStudentNameEl.textContent = student;
+      activeStudentNameEl.textContent = activeStudent;
       resetArm();
     } else {
       page2.classList.add('hidden');
@@ -648,19 +652,18 @@
     e.preventDefault();
     const name = childNameInput.value.trim();
     if (!name) return;
-    setActiveStudent(name);
+    activeStudent = name;
     childNameInput.value = '';
     showPage();
   });
 
   backPage1Btn.addEventListener('click', () => {
-    setActiveStudent('');
+    activeStudent = '';
     showPage();
   });
 
   saveBtn.addEventListener('click', () => {
-    const student = getActiveStudent();
-    if (!student) {
+    if (!activeStudent) {
       showPage();
       return;
     }
@@ -671,7 +674,7 @@
 
     const students = getStudents();
     students.push({
-      name: student,
+      name: activeStudent,
       score: currentScore,
       state: currentStateLabel
     });
@@ -680,12 +683,19 @@
 
     robotLeftArmGroup.style.transform = 'rotate(-45deg)';
     svgEyes.textContent = '[✓_✓]';
-    robotStatus.textContent = `${student}: ${currentScore} балл сақталды!`;
+    robotStatus.textContent = `${activeStudent}: ${currentScore} балл сақталды!`;
   });
 
   clearBtn.addEventListener('click', () => {
     if (confirm('Барлық бағаларды өшіргіңіз келе ме?')) {
-      localStorage.removeItem(STORAGE_KEY);
+      memoryStudents = [];
+      if (storageAvailable) {
+        try {
+          window.localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {
+          // ignore
+        }
+      }
       renderList();
     }
   });
